@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Conexión con TikTok · Shorts</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}code{display:block;word-break:break-all;background:#f3f0f7;padding:12px;border-radius:6px}a{color:#4B1D7A}</style>
+</head>
+<body>
+<h1>Conexión con TikTok</h1>
+<p id="msg">Esta página recibe la respuesta de TikTok al conectar una cuenta con Shorts.</p>
+<code id="code" hidden></code>
+<p><a href="index.html">Inicio</a> · <a href="privacidad.html">Política de privacidad</a></p>
+<script>
+const p = new URLSearchParams(location.search);
+const msg = document.getElementById('msg');
+if (p.get('code')) {
+  msg.textContent = 'Cuenta autorizada. Copia este código en el terminal (caduca en unos minutos):';
+  const c = document.getElementById('code');
+  c.textContent = p.get('code');
+  c.hidden = false;
+} else if (p.get('error')) {
+  msg.textContent = 'TikTok devolvió un error: ' + p.get('error') + (p.get('error_description') ? ' — ' + p.get('error_description') : '');
+}
+</script>
+</body>
+</html>
